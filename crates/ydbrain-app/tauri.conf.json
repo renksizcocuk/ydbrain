@@ -1,0 +1,21 @@
+{
+  "productName": "YDBrain",
+  "version": "0.1.0",
+  "identifier": "dijital.yade.ydbrain",
+  "build": {
+    "frontendDist": "../ydbrain-ui/dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://ydbrain.localhost; connect-src 'self' http://ydbrain.localhost ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
+}

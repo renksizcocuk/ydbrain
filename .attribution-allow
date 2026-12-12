@@ -1,0 +1,18 @@
+# Functional references to the agents YDBrain connects to: their instruction files, config paths, registration
+# command, settings keys and environment values. One extended regex per line.
+~/\.(claude|codex|gemini)/[A-Za-z./]*
+(CLAUDE|AGENTS|GEMINI)\.md
+claude mcp add
+YDBRAIN_AGENT[ =]+\\?"?(claude|codex|gemini)
+Claude Code
+(### |")?(Codex|Gemini)("|:)?
+(claude|codex|gemini)_(mcp|hook|toml|json)
+let gemini
+gemini\[
+retty\(&gemini\)
+Codex config\.toml
+Gemini settings\.json
+Gemini CLI
+"YDBRAIN_AGENT": "(claude|codex|gemini)"
+"\.(claude|codex|gemini)[A-Za-z_./]*"
+\\.(claude|codex|gemini)[A-Za-z_./\]*

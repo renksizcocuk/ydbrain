@@ -1,0 +1,15 @@
+[package]
+name = "ydbrain-host"
+description = "YDBrain host helpers shared by the programs: install folders and the local clock"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+ydbrain-core.workspace = true
+
+[lints]
+workspace = true

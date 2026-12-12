@@ -1,0 +1,16 @@
+# Build output
+/target/
+# Personal data never enters the repository
+/vaults/
+/data/
+# Temporary files
+/.temp_files/
+*.log
+*.tmp
+/dist/
+/crates/ydbrain-ui/dist/
+# Test suites and the CI workflow are kept in a local-only repository (.git-tests), never published
+/tests/
+/crates/*/tests/
+/.github/workflows/
+/.git-tests/

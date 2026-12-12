@@ -1,0 +1,4 @@
+# The Windows programs carry the C runtime inside them, so they start on a machine without the Visual C++
+# Redistributable (only the window needs WebView2, which Windows 10 and 11 ship with).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

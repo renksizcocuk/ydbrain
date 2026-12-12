@@ -1,0 +1,23 @@
+[package]
+name = "ydbrain-setup"
+description = "The safety steps the YDBrain installer wizard runs: restore point, components, check after an update, rollback"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+build = "build.rs"
+
+[[bin]]
+name = "ydbrain-setup-helper"
+path = "src/main.rs"
+
+[dependencies]
+ydbrain-core.workspace = true
+ydbrain-host.workspace = true
+ydbrain-i18n.workspace = true
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,2 @@
+# Byte-exact files (goldens, generated Markdown) must not change line endings on checkout.
+* text=auto eol=lf

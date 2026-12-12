@@ -1,0 +1,6 @@
+# Builds the window into dist/ (the app embeds that folder). No network: every tool is a local cargo install.
+[build]
+target = "index.html"
+dist = "dist"
+public_url = "/"
+release = true

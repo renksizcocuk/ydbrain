@@ -1,0 +1,17 @@
+[package]
+name = "ydbrain-ui-model"
+description = "The window's logic without the DOM: engine reply types, the quick switcher's ranking, tabs and paths"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+unicode-normalization = "0.1"
+
+[lints]
+workspace = true

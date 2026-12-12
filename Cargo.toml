@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = ["crates/ydbrain-i18n", "crates/ydbrain-setup", "crates/ydbrain-ui-model", "crates/ydbrain-core", "crates/ydbrain-host", "crates/ydbrain-cli", "crates/ydbrain-app", "crates/ydbrain-ui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["YDBrain contributors"]
+rust-version = "1.100"
+
+[workspace.dependencies]
+ydbrain-i18n = { path = "crates/ydbrain-i18n" }
+ydbrain-ui-model = { path = "crates/ydbrain-ui-model" }
+ydbrain-core = { path = "crates/ydbrain-core" }
+ydbrain-host = { path = "crates/ydbrain-host" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+# Safety and explicitness
+undocumented_unsafe_blocks = "deny"
+allow_attributes = "warn"
+allow_attributes_without_reason = "deny"
+redundant_clone = "warn"
+# No panics in production paths (tests are exempted in clippy.toml)
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+# No silent lossy casts
+cast_possible_truncation = "warn"
+cast_precision_loss = "warn"
+cast_sign_loss = "warn"
+cast_lossless = "warn"
+# Readability, async safety and hygiene
+await_holding_lock = "deny"
+large_futures = "warn"
+fn_params_excessive_bools = "deny"
+dbg_macro = "deny"
+todo = "warn"
+
+[profile.dev.package."*"]
+opt-level = 1

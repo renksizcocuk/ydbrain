@@ -1,0 +1,23 @@
+[package]
+name = "ydbrain-cli"
+description = "YDBrain command line: the MCP server for agents and maintenance commands"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "ydbrain-cli"
+path = "src/main.rs"
+
+[dependencies]
+
+regex = "1.13.2"
+serde = "1.0.230"
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+ydbrain-core.workspace = true
+ydbrain-host.workspace = true
+
+[lints]
+workspace = true

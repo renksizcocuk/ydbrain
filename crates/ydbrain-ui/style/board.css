@@ -1,0 +1,150 @@
+/* YDBrain · Pano (renderer/pano.js). Gri tonlar tema değişkenlerinden (style.css :root); düğmeler gri ağırlıklı; renk yalnız anlam taşıyan yerde (status, gecikme, iş sınırı). */
+#app:has(.board-root) #tabs,#app:has(.board-root) #bar{display:none}
+.board-root{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-size:13px;outline:none;
+  --pn-sutun:292px;--pn-r:8px;--status-todo:var(--muted);--status-doing:#e5a84b;--status-waiting:#e5645f;--status-done:#8a7bf4;--status-dropped:#6b6b6b}
+.board-root button{font:inherit}
+.board-root .sp{flex:1}.board-root .mu{color:var(--muted)}
+/* ---- üst çubuk */
+.board-top{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg);min-height:46px;flex-wrap:wrap}
+.board-title{display:inline-flex;align-items:center;gap:7px;font-size:14px;margin-right:4px}
+.board-segments{display:inline-flex;padding:2px;border-radius:7px;background:var(--bg2);border:1px solid var(--line)}
+.board-segments button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:var(--muted);padding:3px 9px;border-radius:5px;cursor:pointer}
+.board-segments button:hover{color:var(--fg)}.board-segments button.on{background:var(--sel);color:var(--fg)}
+.board-divider{width:1px;height:20px;background:var(--line)}
+.board-project{max-width:220px}
+.board-search{display:inline-flex;align-items:center;gap:6px;padding:0 8px;height:28px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);color:var(--muted)}
+.board-search:focus-within{border-color:var(--muted)}
+.board-search input{border:0;background:none;outline:none;color:var(--fg);width:180px;padding:0}
+.board-button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.board-button:hover{background:var(--hover);border-color:var(--muted)}
+.board-button.primary{background:var(--sel);border-color:var(--muted);font-weight:600}.board-button.primary:hover{border-color:var(--fg)}
+.board-total{min-width:16px;height:16px;border-radius:8px;background:var(--fg);color:var(--bg);font-size:10px;line-height:16px;text-align:center;font-weight:700;padding:0 4px}.board-total[hidden]{display:none}
+.board-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;border-radius:5px;background:none;color:var(--muted);cursor:pointer;padding:0}
+.board-icon:hover{background:var(--hover);color:var(--fg)}
+.board-summary{display:inline-flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}
+.board-summary span,.board-chip-mine{display:inline-flex;align-items:center;gap:5px}
+.board-chip-mine{border:1px solid color-mix(in srgb,var(--status-waiting) 45%,transparent);background:color-mix(in srgb,var(--status-waiting) 12%,transparent);color:var(--fg);border-radius:12px;padding:2px 9px;cursor:pointer;font-weight:600}
+.board-chip-mine:hover{background:color-mix(in srgb,var(--status-waiting) 22%,transparent)}
+/* süzgeç çipleri */
+.board-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line)}.board-chips[hidden]{display:none}
+.board-filter-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 9px;border-radius:12px;background:var(--bg3);font-size:12px}
+.board-filter-chip button{display:inline-flex;border:0;background:none;color:var(--muted);cursor:pointer;padding:2px;border-radius:50%}.board-filter-chip button:hover{color:var(--fg);background:var(--hover)}
+.board-link{border:0;background:none;color:var(--muted);cursor:pointer;padding:2px 4px;font-size:12px;text-decoration:underline;text-underline-offset:2px}.board-link:hover{color:var(--fg)}
+/* ---- gövde */
+.board-body{flex:1;display:flex;min-height:0;position:relative}
+.board-field{flex:1;min-width:0;min-height:0;display:flex}
+.board-canvas{flex:1;overflow:auto;padding:0 12px 16px;scrollbar-width:thin}
+/* sütun başlıkları (yapışkan) */
+.board-sticky-head{position:sticky;top:0;z-index:3;display:flex;gap:10px;padding:10px 0 8px;background:var(--bg);width:max-content;min-width:100%}
+.board-section-head{flex:none;width:var(--pn-sutun);display:flex;align-items:center;gap:7px;height:30px;padding:0 4px 0 8px;border-radius:var(--pn-r);font-size:13px}
+.board-section-head b{font-weight:600}
+.board-section-head .board-icon{opacity:0;transition:opacity .12s}.board-section-head:hover .board-icon{opacity:1}
+.board-section-head.narrow{width:40px;padding:0;justify-content:center;flex-direction:column;height:auto;min-height:30px;gap:4px;cursor:pointer}
+.board-section-head.narrow b,.board-section-head.narrow .board-count,.board-section-head.narrow .board-wip,.board-section-head.narrow .sp,.board-section-head.narrow [data-quick]{display:none}
+.board-section-head.narrow [data-collapse] svg{transform:rotate(180deg)}.board-section-head.narrow .board-icon{opacity:1}
+.board-count{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.board-wip{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:0 6px;line-height:16px}
+.board-wip.over{color:var(--status-doing);border-color:color-mix(in srgb,var(--status-doing) 55%,transparent);background:color-mix(in srgb,var(--status-doing) 12%,transparent)}
+/* status simgeleri */
+.board-status-icon{flex:none;display:block}.status-todo{color:var(--status-todo)}.status-doing{color:var(--status-doing)}.status-waiting{color:var(--status-waiting)}.status-done{color:var(--status-done)}.status-dropped{color:var(--status-dropped)}
+/* kulvarlar */
+.board-lane{display:flex;gap:10px;width:max-content;min-width:100%;padding-bottom:10px}
+.board-lane-head{position:sticky;left:0;display:flex;align-items:center;gap:7px;width:max-content;padding:10px 4px 6px;color:var(--fg);cursor:pointer;font-size:13px}
+.board-lane-head:hover b{text-decoration:underline;text-underline-offset:3px}
+.board-canvas.with-lanes .board-lane{border-bottom:1px solid var(--line);margin-bottom:2px}
+/* sütunlar */
+.board-column{flex:none;width:var(--pn-sutun);display:flex;flex-direction:column;gap:6px;min-height:56px;padding:6px;border-radius:var(--pn-r);background:var(--bg2);border:1px solid transparent;transition:background .12s,border-color .12s}
+.board-column.narrow{width:40px;align-items:center;padding:8px 0;cursor:pointer}
+.board-narrow-count{font-size:11px;color:var(--muted);writing-mode:vertical-rl}
+.board-root.dragging .board-column:not(.narrow){border-style:dashed;border-color:var(--line)}
+.board-column.drop-over{background:var(--hover);border-color:var(--muted)!important;border-style:solid!important}
+.board-column.forbidden{opacity:.45;cursor:not-allowed}
+.board-empty{padding:10px 6px;color:var(--muted);font-size:12px;text-align:center;border:1px dashed var(--line);border-radius:6px}
+.board-stale{align-self:flex-start;margin:2px 4px}
+.board-none{margin:40px auto;color:var(--muted);text-align:center}
+/* kart */
+.board-card{position:relative;display:flex;flex-direction:column;gap:7px;padding:9px 10px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);cursor:pointer;
+  box-shadow:0 1px 1px rgba(0,0,0,.18);transition:border-color .1s,box-shadow .1s;outline:none}
+.board-card:hover{border-color:color-mix(in srgb,var(--muted) 70%,var(--line))}
+.board-card.selected{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.board-card.being-dragged{opacity:.4}
+.board-card.closed .board-card-text{color:var(--muted)}
+.board-card-bar{display:flex;align-items:flex-start;gap:8px}
+.board-status-button{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-top:1px;border:0;border-radius:50%;background:none;padding:0;cursor:pointer}
+.board-status-button:hover{background:var(--hover)}
+.board-card-text{flex:1;min-width:0;line-height:1.4;font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.board-card-text code,.board-subtask code,.peek-subtask code{font-family:var(--mono);font-size:11.5px;background:var(--bg3);border-radius:3px;padding:0 3px}
+.board-meta{display:flex;flex-wrap:wrap;gap:5px;padding-left:26px}.board-meta:empty{display:none}
+.board-meta-item{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border:1px solid var(--line);border-radius:10px;font-size:11px;color:var(--muted);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.board-meta-item.pr{border-radius:4px;background:var(--bg2)}
+.board-meta-item.hd.late{color:var(--status-waiting);border-color:color-mix(in srgb,var(--status-waiting) 50%,transparent)}
+.board-meta-item.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted);flex:none}
+.board-meta-item.gr{border-style:dashed}
+/* hızlı ekleme */
+.board-quick{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--muted);border-radius:7px;background:var(--bg)}
+.board-quick textarea{width:100%;resize:none;border:0;background:none;color:var(--fg);outline:none;font:inherit;line-height:1.4}
+.board-quick-sub{display:flex;align-items:center;gap:6px}.board-quick-sub select{max-width:150px}
+.board-quick-sub button{height:26px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);color:var(--fg);cursor:pointer}
+.board-quick-sub button.primary{background:var(--sel);border-color:var(--muted);font-weight:600}
+/* ---- liste */
+.board-list{flex:1;overflow:auto;padding:4px 0 20px;scrollbar-width:thin}
+.board-lane-label{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:34px;padding:0 16px;background:var(--bg2);border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.board-row{display:flex;align-items:center;gap:10px;height:38px;padding:0 16px 0 22px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);cursor:pointer;outline:none}
+.board-row:hover{background:var(--hover)}.board-row.selected{background:var(--sel)}
+.board-subtask{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-row-meta{display:flex;gap:5px;flex:none}
+/* ---- göz at paneli */
+.board-peek{width:400px;flex:none;display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--bg2);min-height:0}.board-peek[hidden]{display:none}
+.peek-top{display:flex;align-items:center;gap:4px;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);font-size:12px}
+.peek-body{flex:1;overflow:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:16px}
+/* yazı alanı kalan bütün yüksekliği kaplar; özellikler ve alt işler aşağıda, düğmelerin hemen üstünde durur */
+.peek-title{flex:1 1 auto;width:calc(100% + 16px);resize:none;min-height:140px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:600 15px/1.5 var(--font);padding:8px 10px;margin:-6px -8px 0;outline:none;overflow:auto}
+.peek-title:hover{border-color:var(--line)}.peek-title:focus{border-color:var(--muted);background:var(--bg)}
+.peek-props{display:grid;grid-template-columns:86px 1fr;gap:10px 8px;align-items:center;font-size:12.5px}
+.peek-props>span{color:var(--muted)}
+.peek-props input{width:100%}
+.peek-sub{display:flex;flex-direction:column;gap:2px}
+.peek-sub>b{font-size:12px;margin-bottom:4px}
+.peek-subtask{display:flex;align-items:flex-start;gap:8px;padding:5px 4px;border-radius:5px;line-height:1.4}.peek-subtask:hover{background:var(--hover)}
+.struck{text-decoration:line-through;color:var(--muted)}
+.peek-buttons{display:flex;gap:6px;padding-top:2px}
+.peek-props,.peek-sub,.peek-buttons{flex:none}
+.peek-buttons button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+.peek-buttons button:hover{border-color:var(--muted)}.peek-buttons button.primary{background:var(--sel);border-color:var(--muted);font-weight:600}
+/* ---- açılır menü */
+.board-popup{position:absolute;z-index:20;min-width:200px;max-width:320px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px;font-size:12.5px}.board-popup[hidden]{display:none}
+.board-popup>button{display:flex;align-items:center;gap:8px;height:28px;padding:0 8px;border:0;border-radius:5px;background:none;color:var(--fg);cursor:pointer;text-align:left}
+.board-popup>button:hover{background:var(--hover)}
+.board-popup kbd{margin-left:auto;font:11px var(--mono);color:var(--muted)}
+.board-popup label{display:flex;align-items:center;gap:7px;padding:4px 6px;border-radius:5px;cursor:pointer}.board-popup label:hover{background:var(--hover)}
+.popup-heading{padding:8px 6px 4px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.popup-tags{display:flex;flex-direction:column;max-height:200px;overflow:auto}
+.popup-segments,.popup-chips{display:flex;flex-wrap:wrap;gap:4px;padding:0 4px 4px}
+.popup-segments button,.popup-chips button{height:24px;padding:0 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--muted);cursor:pointer;font-size:12px}
+.popup-segments button.on,.popup-chips button.on{color:var(--fg);border-color:var(--fg);background:var(--sel)}
+.popup-wip input{width:56px;margin-left:auto}
+/* bildirim */
+.board-notice{position:absolute;right:16px;bottom:16px;z-index:30;max-width:460px;padding:8px 12px;border-radius:6px;background:var(--bg3);border:1px solid var(--line);font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.board-notice.invalid{border-color:var(--status-waiting);color:var(--status-waiting)}.board-notice[hidden]{display:none}
+
+/* status (göz at): yalnız gösterilir, açılır menüyle değişir */
+.peek-status{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:12.5px}
+.peek-status:hover{border-color:var(--muted)}.peek-status .ic{color:var(--muted)}
+.peek-drop{padding:6px 8px;border:1px solid var(--status-waiting);background:color-mix(in srgb,var(--status-waiting) 8%,transparent);border-radius:5px;line-height:1.4}
+/* kart eylemi: İptal (fareyle üstüne gelince) / Geri al (iptal sütununda hep görünür) */
+.board-card-actions{flex:none;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 5px;margin:-2px -4px 0 0;border:1px solid transparent;border-radius:5px;background:none;color:var(--muted);cursor:pointer;font-size:11.5px;opacity:0;transition:opacity .1s}
+.board-card:hover .board-card-actions,.board-card.selected .board-card-actions,.board-card-actions.visible{opacity:1}
+.board-card-actions:hover{color:var(--fg);background:var(--hover);border-color:var(--line)}
+.board-card-actions[data-drop]:hover{color:var(--status-waiting)}
+.board-drop-note{margin-left:26px;padding:4px 8px;border:1px solid var(--status-waiting);font-size:12px;color:var(--muted);line-height:1.35;background:color-mix(in srgb,var(--status-waiting) 7%,transparent);border-radius:4px}
+.peek-buttons button.danger-subtle:hover{color:var(--status-waiting);border-color:color-mix(in srgb,var(--status-waiting) 55%,transparent)}
+/* iptal penceresi */
+.board-popup.popup-drop{width:340px;max-width:340px;gap:6px;padding:8px 10px 10px}
+.popup-drop-task{font-size:13px;line-height:1.4;max-height:60px;overflow:hidden}
+.popup-drop-reason{width:100%;resize:vertical;min-height:64px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);padding:6px 8px;font:inherit;outline:none}
+.popup-drop-reason:focus{border-color:var(--muted)}.popup-drop-reason.invalid{border-color:var(--status-waiting)}
+.popup-drop-buttons{display:flex;align-items:center;gap:6px;font-size:11px}
+.popup-drop-buttons button{height:26px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:12px}
+.popup-drop-buttons button.danger{border-color:color-mix(in srgb,var(--status-waiting) 60%,transparent);color:var(--status-waiting);background:color-mix(in srgb,var(--status-waiting) 10%,transparent);font-weight:600}
+.board-notice{display:flex;align-items:center;gap:12px}.board-notice[hidden]{display:none}
+.board-notice button{height:24px;padding:0 10px;border:1px solid var(--muted);border-radius:5px;background:var(--sel);color:var(--fg);cursor:pointer;font-weight:600}

@@ -1,0 +1,22 @@
+[package]
+name = "ydbrain-ui"
+description = "YDBrain window: the views, written in Rust (Leptos) and compiled to WebAssembly"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+leptos = { version = "0.8", features = ["csr"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlTextAreaElement", "HtmlInputElement", "HtmlSelectElement", "Request", "RequestInit", "Response", "Headers", "Storage", "Navigator", "KeyboardEvent", "MouseEvent", "Event", "HtmlCanvasElement", "CanvasRenderingContext2d", "CanvasGradient", "PointerEvent", "WheelEvent", "AddEventListenerOptions", "Performance", "CssStyleDeclaration", "DragEvent", "DataTransfer", "DomRect", "DomTokenList", "NodeList", "Node", "EventTarget", "CssStyleDeclaration", "ScrollIntoViewOptions", "ScrollLogicalPosition", "console"] }
+ydbrain-i18n.workspace = true
+ydbrain-ui-model.workspace = true
+
+[lints]
+workspace = true

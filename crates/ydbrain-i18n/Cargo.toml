@@ -1,0 +1,15 @@
+[package]
+name = "ydbrain-i18n"
+description = "Language packs of YDBrain: picking a language and translating keys, shared by the engine and the window"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lints]
+workspace = true
